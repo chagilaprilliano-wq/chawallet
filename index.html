@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChaWallet — Aplikasi Catatan Keuangan</title>
+  <style>
+    :root {
+      --bg: #080a08;
+      --surface: #121512;
+      --surface-2: #181c18;
+      --text: #f3f6f3;
+      --muted: #a3ada3;
+      --accent: #22c55e;
+      --accent-hover: #16a34a;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(8, 10, 8, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.3px;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #051108;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.14);
+      color: #4ade80;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+      max-width: 720px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 620px;
+      font-size: 1rem;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .apk-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 48px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 24px;
+      font-size: 0.95rem;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .shot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .shot-card img {
+      display: block;
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      background: var(--surface-2);
+    }
+
+    .shot-caption {
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Download Box */
+    .download-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    footer {
+      padding: 28px 0 40px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.86rem;
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        gap: 12px;
+        font-size: 0.84rem;
+      }
+      .shot-card img {
+        height: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">Cha<span>Wallet</span></a>
+      <nav class="nav-links">
+        <a href="#galeri">Foto Aplikasi</a>
+        <a href="#fitur">Fitur</a>
+        <a href="#unduh">Unduh</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="border-top: none;">
+      <div class="container">
+        <div class="badge">Aplikasi Catatan Keuangan Pribadi</div>
+        <h1>Catat pemasukan dan pengeluaran harian tanpa ribet.</h1>
+        <p>
+          ChaWallet membantu kamu memantau arus kas, saldo dompet, dan pengeluaran harian dengan cepat dan terstruktur langsung dari ponsel.
+        </p>
+        <div class="hero-actions">
+          <a id="btn-unduh-hero" href="ChaWallet.apk" download class="btn btn-primary">Unduh APK ChaWallet</a>
+          <a href="#galeri" class="btn btn-outline">Lihat Foto Aplikasi</a>
+        </div>
+        <p class="apk-note">
+          Pastikan file <strong>ChaWallet.apk</strong> sudah diunggah ke repositori GitHub kamu (atau ganti link <code>href</code> ke URL file APK kamu).
+        </p>
+      </div>
+    </section>
+
+    <section id="galeri">
+      <div class="container">
+        <h2 class="section-title">Foto Tampilan Aplikasi</h2>
+        <p class="section-sub">
+          Unggah gambar tangkapan layar ke folder repositori yang sama dengan nama <code>ss-1.png</code>, <code>ss-2.png</code>, dan <code>ss-3.png</code>.
+        </p>
+        <div class="gallery-grid">
+          <div class="shot-card">
+            <img src="ss-1.png" alt="Tampilan beranda dan saldo ChaWallet" />
+            <div class="shot-caption">01 — Ringkasan saldo dan dompet</div>
+          </div>
+          <div class="shot-card">
+            <img src="ss-2.png" alt="Halaman pencatatan transaksi ChaWallet" />
+            <div class="shot-caption">02 — Pencatatan pemasukan &amp; pengeluaran</div>
+          </div>
+          <div class="shot-card">
+            <img src="ss-3.png" alt="Halaman riwayat dan kategori ChaWallet" />
+            <div class="shot-caption">03 — Riwayat dan rekap catatan</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="fitur">
+      <div class="container">
+        <h2 class="section-title">Fitur Utama</h2>
+        <p class="section-sub">Dibuat ringkas untuk kebutuhan pencatatan sehari-hari.</p>
+        <div class="features-grid">
+          <div class="feature-card">
+            <h3>Pencatatan Cepat</h3>
+            <p>Input pemasukan dan pengeluaran harian dalam hitungan detik agar tidak lupa dicatat.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Pantau Saldo Jelas</h3>
+            <p>Lihat kondisi dana yang tersedia sehingga kontrol pengeluaran bulanan lebih terjaga.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Tampilan Ringan</h3>
+            <p>Antarmuka bersih dan fokus ke data inti tanpa gangguan elemen yang tidak perlu.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="unduh">
+      <div class="container">
+        <div class="download-box">
+          <div>
+            <h2 class="section-title" style="margin-bottom: 4px;">Unduh ChaWallet (Android APK)</h2>
+            <p style="color: var(--muted); font-size: 0.92rem;">
+              Jika memasang file APK secara langsung, aktifkan izin instalasi dari sumber tidak dikenal di pengaturan Android.
+            </p>
+          </div>
+          <a id="btn-unduh-bawah" href="ChaWallet.apk" download class="btn btn-primary">Download APK</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>ChaWallet — Dibuat oleh Chagil.</p>
+    </div>
+  </footer>
+</body>
+</html>
